@@ -20,7 +20,7 @@ build.py               genereert de HTML uit src/content.py en content/projects.
 
 De klant beheert projecten via https://app.pagescms.org (log in met GitHub, kies deze repo).
 Na opslaan bouwt GitHub Actions (`.github/workflows/build.yml`) de site automatisch opnieuw:
-Framer-foto's worden naar `assets/img/uploads/projecten/` gehaald, grote uploads verkleind en de HTML gegenereerd.
+grote uploads worden verkleind, er worden kleinere versies voor telefoons gemaakt en de HTML wordt gegenereerd.
 
 ## Overige content aanpassen
 
@@ -37,7 +37,7 @@ Netlify, Vercel of Cloudflare Pages werken ook (geen build-command nodig).
 
 ## Let op
 
-- **Afbeeldingen** worden nog geladen vanaf het Framer-CDN (`framerusercontent.com`). Als het Framer-project ooit verdwijnt, verdwijnen die ook. Download ze naar `assets/img/` en pas `IMG` in `src/content.py` aan om volledig onafhankelijk te zijn.
+- **Afbeeldingen** staan allemaal in de repo (`assets/img/`); de site hangt niet meer af van Framer. `scripts/localize_images.py` haalt eventuele Framer-links op en maakt verkleinde versies (`_w512/`, `_w1024/`).
 - **Contactformulier** opent het e-mailprogramma van de bezoeker (mailto). Voor echte verzending kun je bv. Formspree of Netlify Forms koppelen.
 - **Nieuwsbriefveld** in de footer heeft nog geen backend.
 - Sommige secties komen uit het oorspronkelijke Framer-template en zijn nog Engelstalig/placeholder (How We Work, testimonial, FAQ, juridische pagina's).

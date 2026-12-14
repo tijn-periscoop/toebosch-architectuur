@@ -16,28 +16,63 @@ from content import (IMG, SITE, NAV, PROJECTS, SERVICES, PROCESS, FAQ,  # noqa: 
 e = html.escape
 
 
+SITE_URL = "https://toebosch-architectuur.nl"
+IMG_DIR = ROOT / "assets" / "img"
+WIDTHS = (512, 1024)  # verkleinde versies in assets/img/_w512/ en _w1024/ (scripts/localize_images.py)
+
+
+def _local(name):
+    """Pad van een afbeelding in de repo, of None als die (nog) op het Framer-CDN staat."""
+    if name.startswith(IMG) or "/" not in name:
+        fname = name.split("?")[0].rsplit("/", 1)[-1]
+        if (IMG_DIR / "site" / fname).exists():
+            return "/assets/img/site/" + fname
+        return None
+    if name.startswith("http"):
+        return None
+    return name if name.startswith("/") else "/" + name
+
+
+def _variant(path, w):
+    """Kleinste verkleinde versie die minstens w breed is, anders het origineel."""
+    rel = path[len("/assets/img/"):] if path.startswith("/assets/img/") else None
+    if rel:
+        for vw in WIDTHS:
+            if vw >= w and (IMG_DIR / f"_w{vw}" / rel).exists():
+                return f"/assets/img/_w{vw}/{rel}"
+    return path
+
+
 def _framer(name):
-    """Afbeeldingen van het Framer-CDN (bestandsnaam of volledige URL)."""
-    if name.startswith(IMG):
-        return name.split("?")[0]
-    if "/" not in name:
-        return IMG + name
-    return None
+    return name.split("?")[0] if name.startswith(IMG) else (IMG + name if "/" not in name else None)
 
 
 def img(name, w=1024):
+    loc = _local(name)
+    if loc:
+        return e(_variant(loc, w))
     url = _framer(name)
-    if url:
-        return f"{url}?scale-down-to={w}"
-    # eigen afbeelding in de repo (bv. /assets/img/... uit Pages CMS)
-    return e(name if name.startswith(("/", "http")) else "/" + name)
+    return f"{url}?scale-down-to={w}" if url else e(name)
 
 
 def srcset(name):
+    loc = _local(name)
+    if loc:
+        sizes = []
+        for vw in WIDTHS:
+            v = _variant(loc, vw)
+            if v != loc:
+                sizes.append(f"{e(v)} {vw}w")
+        return ", ".join(sizes + [f"{e(loc)} 2048w"]) if sizes else ""
     url = _framer(name)
     if not url:
         return ""
     return ", ".join(f"{url}?scale-down-to={w} {w}w" for w in (512, 1024, 2048))
+
+
+def absolute(name):
+    loc = _local(name)
+    return SITE_URL + loc if loc else name
 
 
 ARROW = ('<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" '
@@ -123,9 +158,9 @@ def page(title, body, r="", current="", description=None, dark_top=False):
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{s['og_image']}">
+<meta property="og:image" content="{absolute(s['og_image'])}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{s['favicon']}">
+<link rel="icon" href="{img(s['favicon'], 512)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Mona+Sans:wght@400;500;600&display=swap" rel="stylesheet">
