@@ -1,6 +1,47 @@
 """Alle content van de site. Pas hier teksten/afbeeldingen aan en draai `python3 build.py`."""
 
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+
 IMG = "https://framerusercontent.com/images/"
+
+
+def _slugify(text):
+    text = unicodedata.normalize("NFD", str(text or "")).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+
+
+def _load_projects():
+    path = Path(__file__).resolve().parent.parent / "content" / "projects.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    items = data.get("projects", []) if isinstance(data, dict) else data
+    projects, seen = [], set()
+    for p in items or []:
+        if not p or not (p.get("title") or "").strip():
+            continue
+        images = [i for i in (p.get("images") or []) if i]
+        cover = p.get("cover") or (images[0] if images else "")
+        if not cover:
+            continue
+        slug = _slugify(p.get("slug") or p["title"])
+        while slug in seen:
+            slug += "-2"
+        seen.add(slug)
+        projects.append({
+            "slug": slug,
+            "title": p["title"].strip(),
+            "type": (p.get("type") or "").strip(),
+            "location": (p.get("location") or "").strip(),
+            "cover": cover,
+            "images": images or [cover],
+            "opgave": (p.get("opgave") or "").strip(),
+            "ontwerp": (p.get("ontwerp") or "").strip(),
+            "uitwerking": (p.get("uitwerking") or "").strip(),
+        })
+    return projects
 
 SITE = {
     "name": "Toebosch Architectuur",
@@ -28,93 +69,10 @@ NAV = [
     ("Services", "index.html#services"),
 ]
 
-PROJECTS = [
-    {
-        "slug": "pastorie-grubbenvorst",
-        "title": "Pastorie Grubbenvorst",
-        "type": "Herbestemming",
-        "location": "Grubbenvorst",
-        "cover": "jeRJgoGENXW5QUC0KcNTeHMd5M.jpg",
-        "images": ["OoEWyOVXQ5zru7bOfptPu0krwZ8.jpg", "75po289deVGt62ZB3grgm7CUW7g.jpg",
-                   "CYF9PJIfbjSFHrjfnZ9BkBJLq4.jpg", "n6cArJjsl25mgyErPZH5hd1CR8.jpg"],
-        "opgave": "Een schoolvoorbeeld van duurzaamheid in architectuur. Oorspronkelijk gebouwd als pastorie, met hoge kamers en hoogwaardig materiaalgebruik.",
-        "ontwerp": "Verbouwd tot woonhuis met een moderne toevoeging in de vorm van een luifel/wintertuin.",
-        "uitwerking": "Monument en uitbreiding bijten elkaar niet maar versterken elkaars tijdsgeest juist.",
-    },
-    {
-        "slug": "villa-familie-toebosch",
-        "title": "Villa Familie Toebosch",
-        "type": "Nieuwbouw",
-        "location": "Venlo",
-        "cover": "xRMBV7EN8FNcIlDR0QEWQT8juA.jpg",
-        "images": ["LIo87tuciGp2swYeCroR2SMk.jpg", "6J0XieVdTazo3XQVoxjCMjTKsPk.jpg",
-                   "vrA7ydSz91gyqrFtq2FfxD8bfJA.jpg", "Oc81SZsUAlqErqaKXkinYTnXVc.jpg"],
-        "opgave": "Een levensloopbestendige, vrijstaande woning, met inpandig schildersatelier. Een nieuw gebouw, op een bekende plek. De wens van de opdrachtgever betrof een woonruimte voorzien van twee slaapkamers en een ruime badkamer. Voorts een inpandig schildersatelier en dienende ruimtes.",
-        "ontwerp": "De omgeving vroeg om differentiatie in doorkijkjes en oriëntatie. Het gebouw behelst een tweetal steenachtige volumes, verbonden door een glazen tussenlid. In verbinding met de straat én de introverte tuin, die haast naar binnen lijkt te kruipen. Ruimtes zijn afwisselend open en gesloten. Ruimtelijkheid is alom aanwezig.",
-        "uitwerking": "De steenachtige volumes zijn consequent gedetailleerd. Speciaal ontworpen vormstenen maken kwalitatief hoogwaardige details mogelijk. Functioneel gewenste voorzieningen zijn geïntegreerd in het gebouw zonder dat ze storend zijn in het geheel.",
-    },
-    {
-        "slug": "autoshowroom-naar-kantoorlandschap",
-        "title": "Autoshowroom naar kantoorlandschap",
-        "type": "Transformatie",
-        "location": "Venlo",
-        "cover": "y9HG4kQfQM5e4Tlgpze0n28QTk.jpg",
-        "images": ["XFbQ0QOYkzb1GkEl2MhLDfnZQ.jpg", "m4vsZ2OyZ2Sfo5MdEOoF37pD5wU.jpg",
-                   "yXASFOuB39dyunpq6ih6eLoGss.jpg", "C7dtHExlz3r7c7it97rtrtI88.jpg"],
-        "opgave": "Een lege autoshowroom ombouwen tot aantrekkelijke kantoorruimte, kan dat? Jazeker!",
-        "ontwerp": "De doos-in-doos constructie is hierbij toegepast. Daardoor ontstaan er mogelijkheden voor een goed binnenklimaat.",
-        "uitwerking": "Kantoorruimtes afwisselend op de grond alsmede afgehangen aan het dak. Alles samen in een spannend ruimtelijk spel.",
-    },
-    {
-        "slug": "ijssalon-overloon",
-        "title": "IJssalon Overloon",
-        "type": "Verbouwing",
-        "location": "Overloon",
-        "cover": "DYLthO0tNGWdHqvvcuLrbaLZI.jpg",
-        "images": ["68ZBxJgxJNVFeu5rqhMJR8Tvtk.jpg", "e5TnZs0H1bmGXb5A9Jn6XddI.jpg",
-                   "ZKDQ58Cukbyyk4OWKzUi8S7BdUc.jpg", "xlRuGx2IkFcGcjmQ5pGYc5KkPKQ.jpg"],
-        "opgave": "Uitbreiding van een bestaande ijssalon te Overloon.",
-        "ontwerp": "Middels een glazen volume is er meer ruimte gecreëerd voor de uitgifte van handijs.",
-        "uitwerking": "De harmonica-pui kan in de zomer compleet worden geopend.",
-    },
-    {
-        "slug": "villa-venlo",
-        "title": "Villa Venlo",
-        "type": "Nieuwbouw",
-        "location": "Venlo",
-        "cover": "rQYWyaUyim1R3C8pnuVtKbZoNC0.jpg",
-        "images": ["jn3gzS7HFyrDnMm0j2fQXo55jL0.jpg", "06yJL0k0KJzSTvBc8jLKh5286c.jpg",
-                   "ZRlsD4d1EEJLn41dsHHmOcVER4.jpg", "1E2K2Hveuv49ng2Tmk08Ep5ZB5w.jpg"],
-        "opgave": "Een messcherpe villa op de uitbreidingswijk Nieuw-Stalberg te Venlo.",
-        "ontwerp": "Een helder steenachtig volume met een overdekte buitenruimte en een spannende binnenwereld.",
-        "uitwerking": "Een ruime vide verbindt de begane grondvloer met de eerste verdieping.",
-    },
-    {
-        "slug": "woonhuis-sevenum",
-        "title": "Woonhuis Sevenum",
-        "type": "Nieuwbouw",
-        "location": "Sevenum",
-        "cover": "EqXiKrde0uaaeA0VgucYVqR2bCM.jpg",
-        "images": ["ipsMfeeRHdDcHhUiKZ1gvgdWM.jpg", "U3D0XC6aofQ2LpkixNvURmPawqE.jpg",
-                   "V5ZbtnJ2kTUr10B5oXPLj89ucxA.jpg", "qrCBxaNJydW6OG35LvwaOx2zzng.jpg"],
-        # In Framer is voor dit project nog geen tekst ingevuld.
-        "opgave": "",
-        "ontwerp": "",
-        "uitwerking": "",
-    },
-    {
-        "slug": "woonhuis-1651-grubbenvorst",
-        "title": "Woonhuis 1651 Grubbenvorst",
-        "type": "Reconstructie",
-        "location": "Grubbenvorst",
-        "cover": "Rq6YTl6bOeGpXlYYtZhas62o.jpg",
-        "images": ["Rq6YTl6bOeGpXlYYtZhas62o.jpg", "1N9I41mA5vb6EV0kJDcKtpkz88.jpg",
-                   "jgxcqq8vkBapk9UjjXFGvXhCA.jpg", "QPmtsNult22xIPsrSwOkYvf9I.jpg"],
-        "opgave": "Een historisch gebouw als onderdeel van het beschermd dorpsgezicht van Grubbenvorst.",
-        "ontwerp": "De gevel is blijven staan. Aan de binnenzijde een compleet nieuwe woning met een prachtige ruimtelijke verbinding van de twee bouwlagen.",
-        "uitwerking": "Het gebouw kan weer honderden jaren mee.",
-    },
-]
+# Projecten staan in content/projects.json en worden beheerd via Pages CMS
+# (https://app.pagescms.org). De volgorde daar is de volgorde op de site.
+PROJECTS = _load_projects()
+
 
 SERVICES = [
     ("Nieuwbouw & verbouw", "Gedurfde ontwerpen vanuit menselijk perspectief, met veel aandacht voor de omgeving.",

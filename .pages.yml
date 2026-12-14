@@ -1,0 +1,55 @@
+# Pages CMS: de formulieren om toebosch-architectuur.nl te beheren (https://app.pagescms.org)
+media:
+  input: assets/img/uploads
+  output: /assets/img/uploads
+
+content:
+  - name: projecten
+    label: Projecten
+    type: file
+    path: content/projects.json
+    fields:
+      - name: projects
+        label: Projecten
+        description: De volgorde hier is de volgorde op de website. Sleep om te verplaatsen. De eerste vijf staan ook op de homepage.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{index}. {title}'
+        fields:
+          - name: title
+            label: Titel
+            description: Bij een nieuw project wordt de titel ook het webadres, bijvoorbeeld Villa Venlo geeft toebosch-architectuur.nl/projects/villa-venlo.html.
+            type: string
+            required: true
+          - name: slug
+            type: string
+            hidden: true
+          - name: type
+            label: Soort project
+            description: Bijvoorbeeld Nieuwbouw, Verbouwing, Herbestemming of Transformatie.
+            type: string
+          - name: location
+            label: Locatie
+            type: string
+          - name: cover
+            label: Omslagfoto
+            description: Wordt getoond in het projectoverzicht en op de homepage.
+            type: image
+            required: true
+          - name: images
+            label: Foto's op de projectpagina
+            description: De eerste foto staat groot bovenaan. Daarna worden de foto's tussen de teksten getoond, twee naast elkaar of één breed. Sleep om de volgorde te veranderen.
+            type: image
+            list: true
+          - name: opgave
+            label: Opgave
+            description: Wat was de vraag van de opdrachtgever? Mag leeg blijven.
+            type: text
+          - name: ontwerp
+            label: Ontwerp
+            type: text
+          - name: uitwerking
+            label: Uitwerking
+            type: text

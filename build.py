@@ -16,12 +16,28 @@ from content import (IMG, SITE, NAV, PROJECTS, SERVICES, PROCESS, FAQ,  # noqa: 
 e = html.escape
 
 
+def _framer(name):
+    """Afbeeldingen van het Framer-CDN (bestandsnaam of volledige URL)."""
+    if name.startswith(IMG):
+        return name.split("?")[0]
+    if "/" not in name:
+        return IMG + name
+    return None
+
+
 def img(name, w=1024):
-    return f"{IMG}{name}?scale-down-to={w}"
+    url = _framer(name)
+    if url:
+        return f"{url}?scale-down-to={w}"
+    # eigen afbeelding in de repo (bv. /assets/img/... uit Pages CMS)
+    return e(name if name.startswith(("/", "http")) else "/" + name)
 
 
 def srcset(name):
-    return ", ".join(f"{IMG}{name}?scale-down-to={w} {w}w" for w in (512, 1024, 2048))
+    url = _framer(name)
+    if not url:
+        return ""
+    return ", ".join(f"{url}?scale-down-to={w} {w}w" for w in (512, 1024, 2048))
 
 
 ARROW = ('<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" '
@@ -365,15 +381,35 @@ def build_projects():
 def build_project(i, p):
     r = "../"
     imgs = p["images"]
+    rest = imgs[1:]
+    alt = e(p["title"])
+
+    def duo(a, b):
+        return f'<div class="pduo"><img src="{img(a)}" alt="{alt}" loading="lazy"><img src="{img(b)}" alt="{alt}" loading="lazy"></div>'
+
+    def wide(a):
+        return f'<img class="pwide reveal" src="{img(a, 2048)}" alt="{alt}" loading="lazy">'
+
     blocks = []
     for n, (key, title) in enumerate([("opgave", "Opgave"), ("ontwerp", "Ontwerp"), ("uitwerking", "Uitwerking")]):
         if p[key]:
             blocks.append(f'<div class="prow reveal"><h5>{title} :</h5><p>{e(p[key])}</p></div>')
-        if n == 0:
-            blocks.append(f'<div class="pduo"><img src="{img(imgs[1])}" alt="{e(p["title"])}" loading="lazy"><img src="{img(imgs[2])}" alt="{e(p["title"])}" loading="lazy"></div>')
-        if n == 1:
-            blocks.append(f'<img class="pwide reveal" src="{img(imgs[3], 2048)}" alt="{e(p["title"])}" loading="lazy">')
-    more = [PROJECTS[(i + 1) % len(PROJECTS)], PROJECTS[(i + 2) % len(PROJECTS)]]
+        if n == 0 and rest:
+            if len(rest) >= 2:
+                blocks.append(duo(rest[0], rest[1]))
+                rest = rest[2:]
+            else:
+                blocks.append(wide(rest.pop(0)))
+        if n == 1 and rest:
+            blocks.append(wide(rest.pop(0)))
+    # extra foto's uit Pages CMS: per twee naast elkaar, een losse breed
+    while rest:
+        if len(rest) >= 2:
+            blocks.append(duo(rest[0], rest[1]))
+            rest = rest[2:]
+        else:
+            blocks.append(wide(rest.pop(0)))
+    more = [PROJECTS[(i + k) % len(PROJECTS)] for k in (1, 2) if len(PROJECTS) > k]
     body = f"""
 <section class="section section--first">
   <div class="container phead">
@@ -423,6 +459,9 @@ def main():
     }
     for slug, d in LEGAL.items():
         out[f"{slug}.html"] = build_legal(slug, d)
+    # oude projectpagina's opruimen (bv. na verwijderen of hernoemen in Pages CMS)
+    for old in (ROOT / "projects").glob("*.html"):
+        old.unlink()
     for i, p in enumerate(PROJECTS):
         out[f"projects/{p['slug']}.html"] = build_project(i, p)
     for path, content in out.items():

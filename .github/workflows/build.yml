@@ -1,0 +1,49 @@
+# Bouwt de site opnieuw zodra er iets verandert, bv. na opslaan in Pages CMS.
+# Het resultaat wordt teruggezet op main en daarna door GitHub Pages gepubliceerd.
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - content/**
+      - assets/img/uploads/**
+      - src/**
+      - build.py
+      - scripts/**
+      - .github/workflows/build.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Foto's lokaal zetten en verkleinen
+        run: |
+          pip install --quiet Pillow
+          python scripts/localize_images.py
+      - name: Site bouwen
+        run: python build.py
+      - name: Wijzigingen opslaan
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A content assets projects *.html
+          if git diff --cached --quiet; then
+            echo "Geen wijzigingen"
+          else
+            git commit -m "Site bijgewerkt"
+            git pull --rebase origin main
+            git push
+          fi

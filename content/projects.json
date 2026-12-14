@@ -1,0 +1,116 @@
+{
+  "projects": [
+    {
+      "title": "Pastorie Grubbenvorst",
+      "slug": "pastorie-grubbenvorst",
+      "type": "Herbestemming",
+      "location": "Grubbenvorst",
+      "cover": "https://framerusercontent.com/images/jeRJgoGENXW5QUC0KcNTeHMd5M.jpg",
+      "images": [
+        "https://framerusercontent.com/images/OoEWyOVXQ5zru7bOfptPu0krwZ8.jpg",
+        "https://framerusercontent.com/images/75po289deVGt62ZB3grgm7CUW7g.jpg",
+        "https://framerusercontent.com/images/CYF9PJIfbjSFHrjfnZ9BkBJLq4.jpg",
+        "https://framerusercontent.com/images/n6cArJjsl25mgyErPZH5hd1CR8.jpg"
+      ],
+      "opgave": "Een schoolvoorbeeld van duurzaamheid in architectuur. Oorspronkelijk gebouwd als pastorie, met hoge kamers en hoogwaardig materiaalgebruik.",
+      "ontwerp": "Verbouwd tot woonhuis met een moderne toevoeging in de vorm van een luifel/wintertuin.",
+      "uitwerking": "Monument en uitbreiding bijten elkaar niet maar versterken elkaars tijdsgeest juist."
+    },
+    {
+      "title": "Villa Familie Toebosch",
+      "slug": "villa-familie-toebosch",
+      "type": "Nieuwbouw",
+      "location": "Venlo",
+      "cover": "https://framerusercontent.com/images/xRMBV7EN8FNcIlDR0QEWQT8juA.jpg",
+      "images": [
+        "https://framerusercontent.com/images/LIo87tuciGp2swYeCroR2SMk.jpg",
+        "https://framerusercontent.com/images/6J0XieVdTazo3XQVoxjCMjTKsPk.jpg",
+        "https://framerusercontent.com/images/vrA7ydSz91gyqrFtq2FfxD8bfJA.jpg",
+        "https://framerusercontent.com/images/Oc81SZsUAlqErqaKXkinYTnXVc.jpg"
+      ],
+      "opgave": "Een levensloopbestendige, vrijstaande woning, met inpandig schildersatelier. Een nieuw gebouw, op een bekende plek. De wens van de opdrachtgever betrof een woonruimte voorzien van twee slaapkamers en een ruime badkamer. Voorts een inpandig schildersatelier en dienende ruimtes.",
+      "ontwerp": "De omgeving vroeg om differentiatie in doorkijkjes en oriëntatie. Het gebouw behelst een tweetal steenachtige volumes, verbonden door een glazen tussenlid. In verbinding met de straat én de introverte tuin, die haast naar binnen lijkt te kruipen. Ruimtes zijn afwisselend open en gesloten. Ruimtelijkheid is alom aanwezig.",
+      "uitwerking": "De steenachtige volumes zijn consequent gedetailleerd. Speciaal ontworpen vormstenen maken kwalitatief hoogwaardige details mogelijk. Functioneel gewenste voorzieningen zijn geïntegreerd in het gebouw zonder dat ze storend zijn in het geheel."
+    },
+    {
+      "title": "Autoshowroom naar kantoorlandschap",
+      "slug": "autoshowroom-naar-kantoorlandschap",
+      "type": "Transformatie",
+      "location": "Venlo",
+      "cover": "https://framerusercontent.com/images/y9HG4kQfQM5e4Tlgpze0n28QTk.jpg",
+      "images": [
+        "https://framerusercontent.com/images/XFbQ0QOYkzb1GkEl2MhLDfnZQ.jpg",
+        "https://framerusercontent.com/images/m4vsZ2OyZ2Sfo5MdEOoF37pD5wU.jpg",
+        "https://framerusercontent.com/images/yXASFOuB39dyunpq6ih6eLoGss.jpg",
+        "https://framerusercontent.com/images/C7dtHExlz3r7c7it97rtrtI88.jpg"
+      ],
+      "opgave": "Een lege autoshowroom ombouwen tot aantrekkelijke kantoorruimte, kan dat? Jazeker!",
+      "ontwerp": "De doos-in-doos constructie is hierbij toegepast. Daardoor ontstaan er mogelijkheden voor een goed binnenklimaat.",
+      "uitwerking": "Kantoorruimtes afwisselend op de grond alsmede afgehangen aan het dak. Alles samen in een spannend ruimtelijk spel."
+    },
+    {
+      "title": "IJssalon Overloon",
+      "slug": "ijssalon-overloon",
+      "type": "Verbouwing",
+      "location": "Overloon",
+      "cover": "https://framerusercontent.com/images/DYLthO0tNGWdHqvvcuLrbaLZI.jpg",
+      "images": [
+        "https://framerusercontent.com/images/68ZBxJgxJNVFeu5rqhMJR8Tvtk.jpg",
+        "https://framerusercontent.com/images/e5TnZs0H1bmGXb5A9Jn6XddI.jpg",
+        "https://framerusercontent.com/images/ZKDQ58Cukbyyk4OWKzUi8S7BdUc.jpg",
+        "https://framerusercontent.com/images/xlRuGx2IkFcGcjmQ5pGYc5KkPKQ.jpg"
+      ],
+      "opgave": "Uitbreiding van een bestaande ijssalon te Overloon.",
+      "ontwerp": "Middels een glazen volume is er meer ruimte gecreëerd voor de uitgifte van handijs.",
+      "uitwerking": "De harmonica-pui kan in de zomer compleet worden geopend."
+    },
+    {
+      "title": "Villa Venlo",
+      "slug": "villa-venlo",
+      "type": "Nieuwbouw",
+      "location": "Venlo",
+      "cover": "https://framerusercontent.com/images/rQYWyaUyim1R3C8pnuVtKbZoNC0.jpg",
+      "images": [
+        "https://framerusercontent.com/images/jn3gzS7HFyrDnMm0j2fQXo55jL0.jpg",
+        "https://framerusercontent.com/images/06yJL0k0KJzSTvBc8jLKh5286c.jpg",
+        "https://framerusercontent.com/images/ZRlsD4d1EEJLn41dsHHmOcVER4.jpg",
+        "https://framerusercontent.com/images/1E2K2Hveuv49ng2Tmk08Ep5ZB5w.jpg"
+      ],
+      "opgave": "Een messcherpe villa op de uitbreidingswijk Nieuw-Stalberg te Venlo.",
+      "ontwerp": "Een helder steenachtig volume met een overdekte buitenruimte en een spannende binnenwereld.",
+      "uitwerking": "Een ruime vide verbindt de begane grondvloer met de eerste verdieping."
+    },
+    {
+      "title": "Woonhuis Sevenum",
+      "slug": "woonhuis-sevenum",
+      "type": "Nieuwbouw",
+      "location": "Sevenum",
+      "cover": "https://framerusercontent.com/images/EqXiKrde0uaaeA0VgucYVqR2bCM.jpg",
+      "images": [
+        "https://framerusercontent.com/images/ipsMfeeRHdDcHhUiKZ1gvgdWM.jpg",
+        "https://framerusercontent.com/images/U3D0XC6aofQ2LpkixNvURmPawqE.jpg",
+        "https://framerusercontent.com/images/V5ZbtnJ2kTUr10B5oXPLj89ucxA.jpg",
+        "https://framerusercontent.com/images/qrCBxaNJydW6OG35LvwaOx2zzng.jpg"
+      ],
+      "opgave": "",
+      "ontwerp": "",
+      "uitwerking": ""
+    },
+    {
+      "title": "Woonhuis 1651 Grubbenvorst",
+      "slug": "woonhuis-1651-grubbenvorst",
+      "type": "Reconstructie",
+      "location": "Grubbenvorst",
+      "cover": "https://framerusercontent.com/images/Rq6YTl6bOeGpXlYYtZhas62o.jpg",
+      "images": [
+        "https://framerusercontent.com/images/Rq6YTl6bOeGpXlYYtZhas62o.jpg",
+        "https://framerusercontent.com/images/1N9I41mA5vb6EV0kJDcKtpkz88.jpg",
+        "https://framerusercontent.com/images/jgxcqq8vkBapk9UjjXFGvXhCA.jpg",
+        "https://framerusercontent.com/images/QPmtsNult22xIPsrSwOkYvf9I.jpg"
+      ],
+      "opgave": "Een historisch gebouw als onderdeel van het beschermd dorpsgezicht van Grubbenvorst.",
+      "ontwerp": "De gevel is blijven staan. Aan de binnenzijde een compleet nieuwe woning met een prachtige ruimtelijke verbinding van de twee bouwlagen.",
+      "uitwerking": "Het gebouw kan weer honderden jaren mee."
+    }
+  ]
+}
