@@ -51,8 +51,8 @@ SITE = {
         "menselijk perspectief. Gedurfde ontwerpen met veel aandacht voor de omgeving, waarbij "
         "de opdrachtgever voorop staat."
     ),
-    "og_image": IMG + "JKDA1iMbkdJKLKhbU9bXK2gXe7Y.png",
-    "favicon": IMG + "yL0Fm2qnYrjy1klWlzj6yBYjhw.png",
+    "og_image": "/assets/img/site/og-image.jpg",
+    "favicon": "/assets/img/site/favicon.png",
     "email": "louis@toebosch-architectuur.nl",
     "phone_display": "06 20 95 60 19",
     "phone_full": "+31 (0)6 20 95 60 19",

@@ -294,16 +294,6 @@ def build_home():
 </section>
 {process_section(r)}
 
-<section class="section">
-  <div class="container testimonial">
-    <div>{label('Testimonials')}<h2>What Our Client Say</h2></div>
-    <figure class="reveal">
-      <blockquote>“The design decisions were practical and well thought out, making the space easy to use and maintain.”</blockquote>
-      <figcaption><img src="{img('5oV34Py33copHWuSi1cNeJBxMWY.jpg', 512)}" alt="" loading="lazy"><span><strong>Emma Carter</strong><br>Homeowner</span>
-      <span class="rating"><strong>4.9/5</strong><br>Rated by 1200+ Verified Clients</span></figcaption>
-    </figure>
-  </div>
-</section>
 {faq_section()}
 """
     return page(SITE["title"], body, r, "index.html")
